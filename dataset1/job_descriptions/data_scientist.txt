@@ -1,0 +1,14 @@
+Python
+Machine Learning
+Deep Learning
+Pandas
+NumPy
+SQL
+Statistics
+Data Visualization
+Scikit-learn
+TensorFlow
+PyTorch
+Natural Language Processing
+Feature Engineering
+Model Evaluation

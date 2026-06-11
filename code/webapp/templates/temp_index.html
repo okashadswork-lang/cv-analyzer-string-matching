@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}CV Analyzer - Home{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <div class="animate-in">
+        <div class="row">
+            <!-- Left side: Single Analysis -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-file-text"></i> Single CV Analysis
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+                            <div class="mb-4">
+                                <label for="cv" class="form-label">Upload CV (PDF or DOCX)</label>
+                                <input type="file" class="form-control" id="cv" name="cvs" accept=".pdf,.docx" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="singleJobType" class="form-label">Job Requirement</label>
+                                <select class="form-select" id="singleJobType" name="job_desc" onchange="updateSingleKeywords(this.value)" required>
+                                    <option value="">Select Job Type...</option>
+                                    {% for name in job_descriptions.keys() %}
+                                    <option value="{{ name }}">{{ name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Keywords</label>
+                                <textarea class="form-control" id="singleKeywords" name="keywords" rows="4" readonly></textarea>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search"></i> Analyze Single CV
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side: Batch Analysis -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-collection"></i> Batch CV Analysis
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ url_for('run_batch_analysis') }}" method="post">
+                            <div class="mb-4">
+                                <label class="form-label">Select File Type to Analyze</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="file_type" id="pdfType" value="pdf" checked>
+                                    <label class="btn btn-outline-primary" for="pdfType">
+                                        <i class="bi bi-file-pdf"></i> PDF Files
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="file_type" id="docxType" value="docx">
+                                    <label class="btn btn-outline-primary" for="docxType">
+                                        <i class="bi bi-file-word"></i> DOCX Files
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="batchJobType" class="form-label">Job Requirement</label>
+                                <select class="form-select" id="batchJobType" name="job_desc" onchange="updateBatchKeywords(this.value)" required>
+                                    <option value="">Select Job Type...</option>
+                                    {% for name in job_descriptions.keys() %}
+                                    <option value="{{ name }}">{{ name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Keywords</label>
+                                <textarea class="form-control" id="batchKeywords" rows="4" readonly></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="case_sensitive" id="batchCaseSensitive">
+                                    <label class="form-check-label" for="batchCaseSensitive">
+                                        Case Sensitive Search
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> CVs will be analyzed from the <code>dataset1/cvs</code> folder
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-play-fill"></i> Run Batch Analysis
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const jobDescriptions = {{ job_descriptions|tojson }};
+
+function updateSingleKeywords(jobKey) {
+    const keywords = document.getElementById('singleKeywords');
+    keywords.value = jobDescriptions[jobKey] || '';
+}
+
+function updateBatchKeywords(jobKey) {
+    const keywords = document.getElementById('batchKeywords');
+    keywords.value = jobDescriptions[jobKey] || '';
+}
+</script>
+{% endblock %}

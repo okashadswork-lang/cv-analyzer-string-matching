@@ -1,0 +1,20 @@
+JavaScript
+HTML5
+CSS3
+React.js
+Node.js
+TypeScript
+REST API
+Git
+Responsive Design
+Web Development
+Frontend Development
+Backend Development
+Database
+MongoDB
+SQL
+User Interface
+User Experience
+Performance Optimization
+Web Security
+Testing

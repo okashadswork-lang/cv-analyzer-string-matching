@@ -1,0 +1,14 @@
+Test Automation
+Selenium
+Unit Testing
+Integration Testing
+Performance Testing
+Load Testing
+JMeter
+Test Plans
+Bug Tracking
+Quality Assurance
+Manual Testing
+Python
+Git
+CI/CD

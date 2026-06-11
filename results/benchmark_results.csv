@@ -1,0 +1,13 @@
+cv,algorithm,experiment,pattern,num_patterns,matched_count,total_comparisons,total_time_ms,wall_time_ms
+sample_large.txt,kmp,single,Python,1,2,730,0.15320000238716602,0.162799988174811
+sample_large.txt,kmp,multi,all,14,24,10373,1.5719000366516411,1.596099988091737
+sample_large.txt,rk,single,Python,1,2,712,0.1537000061944127,0.159399991389364
+sample_large.txt,rk,multi,all,14,24,10079,3.036799986148253,3.052000014577061
+sample_large.txt,brute,single,Python,1,2,735,0.14410002040676773,0.15070001245476305
+sample_large.txt,brute,multi,all,14,24,10377,1.3098000490572304,1.3230000040493906
+sample_small.txt,kmp,single,Python,1,1,208,0.020400009816512465,0.02579999272711575
+sample_small.txt,kmp,multi,all,14,4,3035,0.2788999699987471,0.28849998489022255
+sample_small.txt,rk,single,Python,1,1,199,0.042800005758181214,0.045400025555863976
+sample_small.txt,rk,multi,all,14,4,2662,0.5230000242590904,0.5308999971020967
+sample_small.txt,brute,single,Python,1,1,204,0.03339999238960445,0.03560000914148986
+sample_small.txt,brute,multi,all,14,4,2768,0.2443999983370304,0.2507000172045082

@@ -1,0 +1,20 @@
+Python
+Machine Learning
+Deep Learning
+Data Analysis
+Statistical Analysis
+SQL
+Data Visualization
+Pandas
+NumPy
+Scikit-learn
+TensorFlow
+Data Mining
+Big Data
+R Programming
+Data Modeling
+Feature Engineering
+Data Cleaning
+Data Pipeline
+ETL
+Jupyter Notebooks

@@ -1,0 +1,14 @@
+HTML
+CSS
+JavaScript
+React
+Node.js
+Express
+REST APIs
+TypeScript
+Responsive Design
+Webpack
+Git
+SQL
+NoSQL
+Authentication

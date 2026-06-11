@@ -1,0 +1,12 @@
+Bob Johnson
+Experienced Data Scientist with 8+ years of experience in Python, Machine Learning, Deep Learning, SQL, Data Visualization, TensorFlow, PyTorch, NLP, Feature Engineering, Model Evaluation.
+
+Work Experience:
+- Senior Data Scientist at BigCorp (2018-2025): led ML projects, deployed models, improved metrics.
+- Data Scientist at AnalyticsCo (2015-2018): worked on ETL pipelines, data warehousing, SQL tuning.
+
+Skills:
+Python, Machine Learning, Deep Learning, Pandas, NumPy, SQL, Statistics, Data Visualization, Scikit-learn, TensorFlow, PyTorch, Natural Language Processing, Feature Engineering, Model Evaluation
+
+Publications:
+- Several papers on model interpretability and feature selection.

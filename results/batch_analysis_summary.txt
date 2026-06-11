@@ -1,0 +1,24 @@
+CV Analysis Summary Report
+=======================
+
+Top 5 Best Matches (All Formats):
+--------------------------------
+1. 22i0556.docx (DOCX) - 47.06% match
+2. 23i0029(1).docx (DOCX) - 47.06% match
+3. 23i0029.docx (DOCX) - 47.06% match
+4. 23i2585(1).docx (DOCX) - 47.06% match
+5. 23i2585.docx (DOCX) - 47.06% match
+
+PDF Statistics:
+---------------
+Total CVs: 375
+Average Score: 21.74%
+Highest Score: 41.18%
+Lowest Score: 5.88%
+
+DOCX Statistics:
+----------------
+Total CVs: 360
+Average Score: 23.86%
+Highest Score: 47.06%
+Lowest Score: 0.00%

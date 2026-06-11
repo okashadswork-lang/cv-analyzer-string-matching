@@ -1,0 +1,8 @@
+Alice Smith
+Python, pandas, numpy
+Experience: 2 years in data analysis
+Education: B.Sc. in Computer Science
+
+Projects:
+- Data cleaning and visualization
+- Built simple ML models using scikit-learn

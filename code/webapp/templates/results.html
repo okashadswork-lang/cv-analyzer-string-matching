@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Results - CV Analyzer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/"><i class="bi bi-file-earmark-person"></i> Intelligent CV Analyzer</a>
+        <div class="navbar-nav">
+          <a class="nav-link" href="/batch"><i class="bi bi-collection"></i> Batch Analysis</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <div class="results-header animate-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2><i class="bi bi-graph-up"></i> Algorithm Comparison Results</h2>
+          <a href="/" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> New Analysis
+          </a>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-gear"></i> Analysis Settings</h5>
+                <p class="card-text">
+                  <strong>Algorithms:</strong> All three compared<br>
+                  <strong>Case sensitive:</strong> {{ case_sensitive }}<br>
+                  <strong>Total CVs analyzed:</strong> {{ filenames|length }}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="chart-container">
+              <canvas id="compareChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="chart-container">
+            <canvas id="timeChart"></canvas>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="chart-container">
+            <canvas id="comparisonChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0"><i class="bi bi-table"></i> Summary</h5>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>CV File</th>
+                    <th>Score</th>
+                    <th>Matched</th>
+                    <th>Missing</th>
+                    <th>Comparisons</th>
+                    <th>Time (ms)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for c in candidates %}
+                  <tr>
+                    <td>{{ c.filename }}</td>
+                    <td><span class="badge bg-primary">{{ c.score }}%</span></td>
+                    <td>{{ c.matched|length }}</td>
+                    <td>{{ c.missing|length }}</td>
+                    <td>{{ "{:,}".format(c.comparisons) }}</td>
+                    <td>{{ "%.2f"|format(c.time_ms) }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        {% for c in candidates %}
+        <div class="col-md-6 mb-4">
+          <div class="card match-card animate-in">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">{{ c.filename }}</h5>
+              <span class="match-score">{{ c.score }}%</span>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <h6><i class="bi bi-check-circle-fill text-success"></i> Matched Keywords</h6>
+                {% for kw in c.matched %}
+                  <span class="keyword-tag matched">{{ kw }}</span>
+                {% endfor %}
+              </div>
+              <div class="mb-3">
+                <h6><i class="bi bi-x-circle-fill text-danger"></i> Missing Keywords</h6>
+                {% for kw in c.missing %}
+                  <span class="keyword-tag missing">{{ kw }}</span>
+                {% endfor %}
+              </div>
+              <details>
+                <summary class="text-primary">Performance Details</summary>
+                <div class="mt-2">
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th>Keyword</th>
+                        <th>Matches</th>
+                        <th>Comparisons</th>
+                        <th>Time (ms)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for p, d in c.details.items() %}
+                      <tr>
+                        <td><code>{{ p }}</code></td>
+                        <td>{{ d.count }}</td>
+                        <td>{{ d.comparisons }}</td>
+                        <td>{{ "%.2f"|format(d.time_ms) }}</td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <script>
+      // Prepare data for charts
+      const filenames = {{ filenames|tojson }};
+      const algorithms = {{ algorithms|tojson }};
+      const results = {{ candidates|tojson }};
+      
+      // Group results by filename and algorithm
+      const scoresByFile = {};
+      const timesByFile = {};
+      const comparisonsByFile = {};
+      
+      results.forEach(r => {
+        if (!scoresByFile[r.filename]) {
+          scoresByFile[r.filename] = {};
+          timesByFile[r.filename] = {};
+          comparisonsByFile[r.filename] = {};
+        }
+        scoresByFile[r.filename][r.algorithm] = r.score;
+        timesByFile[r.filename][r.algorithm] = r.wall_time_ms;
+        comparisonsByFile[r.filename][r.algorithm] = r.comparisons;
+      });
+
+      // Score comparison chart
+      const compareCtx = document.getElementById('compareChart').getContext('2d');
+      new Chart(compareCtx, {
+        type: 'bar',
+        data: {
+          labels: filenames,
+          datasets: algorithms.map(alg => ({
+            label: alg.toUpperCase(),
+            data: filenames.map(f => scoresByFile[f][alg]),
+            backgroundColor: alg === 'kmp' ? '#0d6efd' : alg === 'rk' ? '#198754' : '#dc3545',
+            borderRadius: 6
+          }))
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: { display: true, text: 'Match Scores by Algorithm' },
+            legend: { position: 'bottom' }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              title: { display: true, text: 'Score %' }
+            }
+          }
+        }
+      });
+
+      // Time comparison chart
+      const timeCtx = document.getElementById('timeChart').getContext('2d');
+      new Chart(timeCtx, {
+        type: 'bar',
+        data: {
+          labels: filenames,
+          datasets: algorithms.map(alg => ({
+            label: alg.toUpperCase(),
+            data: filenames.map(f => timesByFile[f][alg]),
+            backgroundColor: alg === 'kmp' ? '#0d6efd' : alg === 'rk' ? '#198754' : '#dc3545',
+            borderRadius: 6
+          }))
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: { display: true, text: 'Processing Time by Algorithm' },
+            legend: { position: 'bottom' }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'Time (ms)' }
+            }
+          }
+        }
+      });
+
+      // Comparisons chart
+      const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+      new Chart(comparisonCtx, {
+        type: 'bar',
+        data: {
+          labels: filenames,
+          datasets: algorithms.map(alg => ({
+            label: alg.toUpperCase(),
+            data: filenames.map(f => comparisonsByFile[f][alg]),
+            backgroundColor: alg === 'kmp' ? '#0d6efd' : alg === 'rk' ? '#198754' : '#dc3545',
+            borderRadius: 6
+          }))
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: { display: true, text: 'Character Comparisons by Algorithm' },
+            legend: { position: 'bottom' }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'Number of Comparisons' }
+            }
+          }
+        }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
